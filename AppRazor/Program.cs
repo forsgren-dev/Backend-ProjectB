@@ -13,8 +13,8 @@ builder.Services.AddRazorPages();
 
 
 builder.Configuration.AddSecrets(builder.Environment);
-
 builder.Services.AddEncryptions(builder.Configuration);
+builder.Services.AddJwtToken(builder.Configuration);
 builder.Services.AddDatabaseConnections(builder.Configuration);
 builder.Services.AddUserBasedDbContext();
 
