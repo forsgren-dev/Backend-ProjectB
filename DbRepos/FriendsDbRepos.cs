@@ -11,6 +11,37 @@ namespace DbRepos;
 
 public class FriendsDbRepos
 {
+    public async Task<List<(string Country, int Friends)>> ReadCountriesAsync()
+    {
+        var counts = await _dbContext.Friends.AsNoTracking()
+            .Where(f => f.AddressDbM != null)
+            .GroupBy(f => f.AddressDbM.Country)
+            .Select(g => new { Country = g.Key, Friends = g.Count() })
+            .OrderBy(x => x.Country).ToListAsync();
+        return counts.Select(x => (x.Country, x.Friends)).ToList();
+    }
+
+    public async Task<List<(string City, int Friends, int Pets)>> ReadCitiesAsync(string country)
+    {
+        var counts = await _dbContext.Friends.AsNoTracking()
+            .Where(f => f.AddressDbM != null && f.AddressDbM.Country == country)
+            .GroupBy(f => f.AddressDbM.City)
+            .Select(g => new { City = g.Key, Friends = g.Count(), Pets = g.Sum(f => f.PetsDbM.Count) })
+            .OrderBy(x => x.City).ToListAsync();
+        return counts.Select(x => (x.City, x.Friends, x.Pets)).ToList();
+    }
+
+    public async Task<ResponsePageDto<IFriend>> ReadFriendsByLocationAsync(string country, string city, int pageNumber, int pageSize)
+    {
+        var query = _dbContext.Friends.AsNoTracking()
+            .Where(f => (country == null || (f.AddressDbM != null && f.AddressDbM.Country == country)) &&
+                        (city == null || (f.AddressDbM != null && f.AddressDbM.City == city)));
+        var count = await query.CountAsync();
+        var items = await query.Include(f => f.AddressDbM)
+            .OrderBy(f => f.LastName).ThenBy(f => f.FirstName)
+            .Skip(pageNumber * pageSize).Take(pageSize).ToListAsync();
+        return new ResponsePageDto<IFriend> { DbItemsCount = count, PageItems = items.Cast<IFriend>().ToList(), PageNr = pageNumber, PageSize = pageSize };
+    }
     private ILogger<FriendsDbRepos> _logger;
     private readonly MainDbContext _dbContext;
 

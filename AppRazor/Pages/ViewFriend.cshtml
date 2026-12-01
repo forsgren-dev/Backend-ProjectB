@@ -1,0 +1,50 @@
+@page "{id:guid}"
+@model ViewFriendModel
+@{ ViewData["Title"] = "Friend details"; }
+<div class="container px-4 py-4">
+    <a asp-page="/Friends">&larr; Friends</a>
+    <h1 class="pb-2 border-bottom">@Model.Friend.FirstName @Model.Friend.LastName</h1>
+    @if (Model.Error != null) { <div class="alert alert-danger">@Model.Error</div> }
+    <div class="row g-4">
+        <div class="col-md-6"><div class="card h-100"><div class="card-body">
+            <h2 class="h5">Friend</h2>
+            <p><strong>Email:</strong> @Model.Friend.Email<br/><strong>Birthday:</strong> @Model.Friend.Birthday?.ToString("yyyy-MM-dd")</p>
+            <a asp-page="/EditFriend" asp-route-id="@Model.Friend.FriendId" class="btn btn-outline-primary">Edit friend</a>
+        </div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body">
+            <h2 class="h5">Address</h2>
+            @if (Model.Friend.Address != null)
+            {
+                <p>@Model.Friend.Address.StreetAddress<br/>@Model.Friend.Address.ZipCode @Model.Friend.Address.City<br/>@Model.Friend.Address.Country</p>
+                <a asp-page="/EditAddress" asp-route-id="@Model.Friend.FriendId" class="btn btn-outline-primary">Edit address</a>
+            }
+            else { <p>No address saved.</p> }
+        </div></div></div>
+    </div>
+    <h2 class="h4 mt-4">Pets</h2>
+    @if (Model.Friend.Pets?.Count > 0) { <div class="list-group">
+        @foreach (var pet in Model.Friend.Pets)
+        {
+            <div class="list-group-item d-flex justify-content-between align-items-center"><span>@pet.Name — @pet.Kind (@pet.Mood)</span>
+                <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deletePet-@pet.PetId">Delete</button></div>
+            <div class="modal fade" id="deletePet-@pet.PetId" tabindex="-1" aria-labelledby="petLabel-@pet.PetId" aria-hidden="true"><div class="modal-dialog"><div class="modal-content">
+                <div class="modal-header"><h2 class="modal-title fs-5" id="petLabel-@pet.PetId">Delete @pet.Name?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                <div class="modal-body">This will permanently delete this pet.</div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><form method="post" asp-page-handler="DeletePet" asp-route-id="@Model.Friend.FriendId" asp-route-petId="@pet.PetId"><button class="btn btn-danger" type="submit">Delete pet</button></form></div>
+            </div></div></div>
+        }
+    </div> } else { <p>No pets.</p> }
+    <h2 class="h4 mt-4">Quotes</h2>
+    @if (Model.Friend.Quotes?.Count > 0) { <div class="list-group">
+        @foreach (var quote in Model.Friend.Quotes)
+        {
+            <div class="list-group-item d-flex justify-content-between align-items-center"><span>“@quote.QuoteText” — @quote.Author</span>
+                <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteQuote-@quote.QuoteId">Remove</button></div>
+            <div class="modal fade" id="deleteQuote-@quote.QuoteId" tabindex="-1" aria-labelledby="quoteLabel-@quote.QuoteId" aria-hidden="true"><div class="modal-dialog"><div class="modal-content">
+                <div class="modal-header"><h2 class="modal-title fs-5" id="quoteLabel-@quote.QuoteId">Remove quote?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                <div class="modal-body">This removes the quote from this friend.</div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><form method="post" asp-page-handler="DeleteQuote" asp-route-id="@Model.Friend.FriendId" asp-route-quoteId="@quote.QuoteId"><button class="btn btn-danger" type="submit">Remove quote</button></form></div>
+            </div></div></div>
+        }
+    </div> } else { <p>No quotes.</p> }
+</div>

@@ -13,6 +13,9 @@ public interface IAdminService
 
 public interface IFriendsService
 {
+    public Task<List<(string Country, int Friends)>> ReadCountriesAsync();
+    public Task<List<(string City, int Friends, int Pets)>> ReadCitiesAsync(string country);
+    public Task<ResponsePageDto<IFriend>> ReadFriendsByLocationAsync(string country, string city, int pageNumber, int pageSize);
     public Task<ResponsePageDto<IFriend>> ReadFriendsAsync(bool seeded, bool flat, string filter, int pageNumber, int pageSize);
     public Task<ResponseItemDto<IFriend>> ReadFriendAsync(Guid id, bool flat);
     public Task<ResponseItemDto<IFriend>> DeleteFriendAsync(Guid id);

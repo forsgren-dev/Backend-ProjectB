@@ -1,15 +1,12 @@
-//launch-docker-all
-
 {
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "AppWebApi",
+            "name": "WebAPI",
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
             "program": "${workspaceFolder}/AppWebApi/bin/Debug/net10.0/AppWebApi.dll",
-            "args": [],
             "cwd": "${workspaceFolder}/AppWebApi",
             "stopAtEntry": false,
             "serverReadyAction": {
@@ -18,19 +15,16 @@
                 "uriFormat": "%s/swagger"
             },
             "env": {
-                "ASPNETCORE_ENVIRONMENT": "Development"
-            },
-            "sourceFileMap": {
-                "/Views": "${workspaceFolder}/Views"
+                "ASPNETCORE_ENVIRONMENT": "Development",
+                "ASPNETCORE_URLS": "https://localhost:7066;http://localhost:5106"
             }
         },
         {
-            "name": "AppRazor",
+            "name": "Frontend (AppRazor)",
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
             "program": "${workspaceFolder}/AppRazor/bin/Debug/net10.0/AppRazor.dll",
-            "args": [],
             "cwd": "${workspaceFolder}/AppRazor",
             "stopAtEntry": false,
             "serverReadyAction": {
@@ -39,8 +33,18 @@
             },
             "env": {
                 "ASPNETCORE_ENVIRONMENT": "Development",
-                "ASPNETCORE_URLS": "https://localhost:5101;http://localhost:5100"
+                "ASPNETCORE_URLS": "https://localhost:5001;http://localhost:5000"
             }
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Frontend + Web API",
+            "configurations": [
+                "WebAPI",
+                "Frontend (AppRazor)"
+            ],
+            "stopAll": true
         }
     ]
 }

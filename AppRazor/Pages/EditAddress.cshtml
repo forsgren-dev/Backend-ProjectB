@@ -1,0 +1,15 @@
+@page "{id:guid}"
+@model EditAddressModel
+@{ ViewData["Title"] = "Edit address"; }
+<div class="container px-4 py-4">
+    <h1 class="pb-2 border-bottom">Edit address</h1>
+    <form method="post" class="row g-3" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="col-md-8"><label asp-for="Input.StreetAddress" class="form-label">Street address</label><input asp-for="Input.StreetAddress" class="form-control"/><span asp-validation-for="Input.StreetAddress" class="text-danger"></span></div>
+        <div class="col-md-4"><label asp-for="Input.ZipCode" class="form-label">Zip code</label><input asp-for="Input.ZipCode" class="form-control"/><span asp-validation-for="Input.ZipCode" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Input.City" class="form-label"></label><input asp-for="Input.City" class="form-control"/><span asp-validation-for="Input.City" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Input.Country" class="form-label"></label><input asp-for="Input.Country" class="form-control"/><span asp-validation-for="Input.Country" class="text-danger"></span></div>
+        <div class="col-12"><button type="submit" class="btn btn-primary">Save</button> <a asp-page="/ViewFriend" asp-route-id="@Model.FriendId" class="btn btn-outline-secondary">Cancel</a></div>
+    </form>
+</div>
+@section script { <partial name="_ValidationScriptsPartial" /> }

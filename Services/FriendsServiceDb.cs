@@ -9,6 +9,9 @@ namespace Services;
 
 public class FriendsServiceDb : IFriendsService
 {
+    public Task<List<(string Country, int Friends)>> ReadCountriesAsync() => _repo.ReadCountriesAsync();
+    public Task<List<(string City, int Friends, int Pets)>> ReadCitiesAsync(string country) => _repo.ReadCitiesAsync(country);
+    public Task<ResponsePageDto<IFriend>> ReadFriendsByLocationAsync(string country, string city, int pageNumber, int pageSize) => _repo.ReadFriendsByLocationAsync(country, city, pageNumber, pageSize);
     private readonly FriendsDbRepos _repo = null;
     private readonly ILogger<FriendsServiceDb> _logger = null;
 

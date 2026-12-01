@@ -1,0 +1,29 @@
+@page
+@model CountriesModel
+@{ ViewData["Title"] = "Friends by country"; }
+<div class="container px-4 py-4">
+    <h1 class="pb-2 border-bottom">Friends by country</h1>
+    @if (Model.Countries.Count == 0) { <p>No friends with addresses yet. <a asp-page="/Members/Seed">Seed data</a> to get started.</p> }
+    <div class="row row-cols-1 row-cols-md-3 g-4 py-4">
+        @foreach (var country in Model.Countries)
+        {
+            <div class="col"><div class="card h-100"><div class="card-body">
+                <h2 class="h5 card-title">@country.Country</h2>
+                <p class="card-text">@country.Friends friends</p>
+                <a asp-page="/Cities" asp-route-country="@country.Country" class="btn btn-primary">View cities</a>
+                <a asp-page="/Friends" asp-route-country="@country.Country" class="btn btn-outline-primary">List friends</a>
+            </div></div></div>
+        }
+    </div>
+    @if (Model.NrOfPages > 1)
+    {
+        <nav aria-label="Country pages"><ul class="pagination">
+            <li class="page-item @(Model.ThisPageNr == 0 ? "disabled" : "")"><a class="page-link" asp-page="/Countries" asp-route-pagenr="@Model.PrevPageNr" aria-label="Previous">&laquo;</a></li>
+            @for (int i = Model.FirstVisiblePage; i < Model.FirstVisiblePage + Model.NrVisiblePages; i++)
+            {
+                <li class="page-item @(i == Model.ThisPageNr ? "active" : "")"><a class="page-link" asp-page="/Countries" asp-route-pagenr="@i" aria-current="@(i == Model.ThisPageNr ? "page" : null)">@(i + 1)</a></li>
+            }
+            <li class="page-item @(Model.ThisPageNr + 1 >= Model.NrOfPages ? "disabled" : "")"><a class="page-link" asp-page="/Countries" asp-route-pagenr="@Model.NextPageNr" aria-label="Next">&raquo;</a></li>
+        </ul></nav>
+    }
+</div>
