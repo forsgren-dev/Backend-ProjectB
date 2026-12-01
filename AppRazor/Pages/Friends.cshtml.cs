@@ -10,6 +10,7 @@ public class FriendsModel(IFriendsService friends) : PageModel
     public List<IFriend> Items { get; private set; } = [];
     public string Country { get; private set; }
     public string City { get; private set; }
+    public string SearchFilter { get; private set; }
     public int PageSize { get; } = 10;
     public int ThisPageNr { get; private set; }
     public int NrOfPages { get; private set; }
@@ -18,18 +19,19 @@ public class FriendsModel(IFriendsService friends) : PageModel
     public int FirstVisiblePage => (ThisPageNr / 10) * 10;
     public int NrVisiblePages => Math.Min(10, NrOfPages - FirstVisiblePage);
     public int Total { get; private set; }
-    public async Task<IActionResult> OnGetAsync(string country, string city, int pagenr = 0)
+    public async Task<IActionResult> OnGetAsync(string country, string city, string search, int pagenr = 0)
     {
         if (city != null && country == null) return BadRequest();
         Country = country;
         City = city;
+        SearchFilter = search?.Trim();
         ThisPageNr = Math.Max(0, pagenr);
-        var result = await friends.ReadFriendsByLocationAsync(country, city, ThisPageNr, PageSize);
+        var result = await friends.ReadFriendsByLocationAsync(country, city, SearchFilter, ThisPageNr, PageSize);
         NrOfPages = result.PageCount;
         if (NrOfPages > 0 && ThisPageNr >= NrOfPages)
         {
             ThisPageNr = NrOfPages - 1;
-            result = await friends.ReadFriendsByLocationAsync(country, city, ThisPageNr, PageSize);
+            result = await friends.ReadFriendsByLocationAsync(country, city, SearchFilter, ThisPageNr, PageSize);
         }
         Items = result.PageItems;
         Total = result.DbItemsCount;

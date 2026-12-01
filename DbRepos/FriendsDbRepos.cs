@@ -31,11 +31,16 @@ public class FriendsDbRepos
         return counts.Select(x => (x.City, x.Friends, x.Pets)).ToList();
     }
 
-    public async Task<ResponsePageDto<IFriend>> ReadFriendsByLocationAsync(string country, string city, int pageNumber, int pageSize)
+    public async Task<ResponsePageDto<IFriend>> ReadFriendsByLocationAsync(string country, string city, string filter, int pageNumber, int pageSize)
     {
         var query = _dbContext.Friends.AsNoTracking()
             .Where(f => (country == null || (f.AddressDbM != null && f.AddressDbM.Country == country)) &&
                         (city == null || (f.AddressDbM != null && f.AddressDbM.City == city)));
+        filter = filter?.Trim().ToLowerInvariant();
+        if (!string.IsNullOrEmpty(filter))
+            query = query.Where(f => f.FirstName.ToLower().Contains(filter) ||
+                                     f.LastName.ToLower().Contains(filter) ||
+                                     (f.FirstName + " " + f.LastName).ToLower().Contains(filter));
         var count = await query.CountAsync();
         var items = await query.Include(f => f.AddressDbM)
             .OrderBy(f => f.LastName).ThenBy(f => f.FirstName)
