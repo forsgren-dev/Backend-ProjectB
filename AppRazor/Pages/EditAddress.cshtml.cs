@@ -31,10 +31,30 @@ public class EditAddressModel(IFriendsService friends, IAddressesService address
         {
             var friend = (await friends.ReadFriendAsync(id, false)).Item;
             if (friend.Address == null) return NotFound();
-            var address = (await addresses.ReadAddressAsync(friend.Address.AddressId, false)).Item;
-            var dto = new AddressCuDto(address) { StreetAddress = Input.StreetAddress.Trim(), ZipCode = Input.ZipCode, City = Input.City.Trim(), Country = Input.Country.Trim() };
+            var dto = new AddressCuDto
+            {
+                StreetAddress = Input.StreetAddress.Trim(),
+                ZipCode = Input.ZipCode,
+                City = Input.City.Trim(),
+                Country = Input.Country.Trim(),
+                FriendsId = [id]
+            };
             dto.EnsureValidity();
-            await addresses.UpdateAddressAsync(dto);
+
+            if (friend.Address.StreetAddress == dto.StreetAddress && friend.Address.ZipCode == dto.ZipCode &&
+                friend.Address.City == dto.City && friend.Address.Country == dto.Country)
+                return RedirectToPage("/ViewFriend", new { id });
+
+            var existingAddressId = await addresses.FindAddressIdAsync(dto);
+            if (existingAddressId.HasValue)
+            {
+                var friendDto = new FriendCuDto(friend) { AddressId = existingAddressId.Value };
+                await friends.UpdateFriendAsync(friendDto);
+            }
+            else
+            {
+                await addresses.CreateAddressAsync(dto);
+            }
             return RedirectToPage("/ViewFriend", new { id });
         }
         catch (ArgumentException ex)

@@ -11,6 +11,7 @@ namespace DbRepos;
 
 public class AddressesDbRepos
 {
+   
     private ILogger<AddressesDbRepos> _logger;
     private readonly MainDbContext _dbContext;
 
@@ -55,6 +56,11 @@ public class AddressesDbRepos
             Item = item
         };
     }
+
+     public Task<Guid?> FindAddressIdAsync(AddressCuDto item) => _dbContext.Addresses.AsNoTracking()
+        .Where(a => a.StreetAddress == item.StreetAddress && a.ZipCode == item.ZipCode &&
+                    a.City == item.City && a.Country == item.Country)
+        .Select(a => (Guid?)a.AddressId).FirstOrDefaultAsync();
 
     public async Task<ResponsePageDto<IAddress>> ReadAddressesAsync(bool seeded, bool flat, string filter, int pageNumber, int pageSize)
     {

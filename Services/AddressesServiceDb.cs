@@ -9,6 +9,7 @@ namespace Services;
 
 public class AddressesServiceDb : IAddressesService
 {
+    
     private readonly AddressesDbRepos _repo = null;
     private readonly ILogger<AddressesServiceDb> _logger = null;
 
@@ -28,5 +29,6 @@ public class AddressesServiceDb : IAddressesService
     public Task<ResponseItemDto<IAddress>> DeleteAddressAsync(Guid id) => _repo.DeleteAddressAsync(id);
     public Task<ResponseItemDto<IAddress>> UpdateAddressAsync(AddressCuDto item) => _repo.UpdateAddressAsync(item);
     public Task<ResponseItemDto<IAddress>> CreateAddressAsync(AddressCuDto item) => _repo.CreateAddressAsync(item);
+    public Task<Guid?> FindAddressIdAsync(AddressCuDto item) => _repo.FindAddressIdAsync(item);
 }
 

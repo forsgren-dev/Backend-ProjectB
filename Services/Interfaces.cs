@@ -30,6 +30,7 @@ public interface IAddressesService
     public Task<ResponseItemDto<IAddress>> DeleteAddressAsync(Guid id);
     public Task<ResponseItemDto<IAddress>> UpdateAddressAsync(AddressCuDto item);
     public Task<ResponseItemDto<IAddress>> CreateAddressAsync(AddressCuDto item);
+    public Task<Guid?> FindAddressIdAsync(AddressCuDto item);
 }
 
 public interface IPetsService
