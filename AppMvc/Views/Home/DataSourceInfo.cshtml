@@ -1,0 +1,82 @@
+@model AppMvc.ViewModels.DataSourceInfo
+@{
+    ViewData["Title"] = "Data overview";
+}
+<!-- Page data-source-info -->
+<div class="container px-4 py-4" id="datasource-info">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 py-5">
+    <div class="col d-flex align-items-start">
+        <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#people"/></svg>
+        <div>
+        <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends</h3>
+        <p>@(Model.Info.Db.NrSeededFriends) seeded friends</p>
+        <p>@(Model.Info.Db.NrUnseededFriends) unseeded friends</p>
+        <p>@(Model.Info.Db.NrFriendsWithAddress) friends with address</p>
+        </div>
+    </div>
+    <div class="col d-flex align-items-start">
+        <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#house"/></svg>
+        <div>
+        <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Addresses</h3>
+        <p>@(Model.Info.Db.NrSeededAddresses) seeded addresses</p>
+        <p>@(Model.Info.Db.NrUnseededAddresses) unseeded addresses</p>
+        </div>
+    </div>
+    <div class="col d-flex align-items-start">
+        <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#paw"/></svg>
+        <div>
+        <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Pets</h3>
+        <p>@(Model.Info.Db.NrSeededPets) seeded pets</p>
+        <p>@(Model.Info.Db.NrUnseededPets) unseeded pets</p>
+        </div>
+    </div>
+    <div class="col d-flex align-items-start">
+        <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#quote"/></svg>
+        <div>
+        <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Quotes</h3>
+        <p>@(Model.Info.Db.NrSeededQuotes) seeded quotes</p>
+        <p>@(Model.Info.Db.NrUnseededQuotes) unseeded quotes</p>
+        </div>
+    </div>
+    </div>
+
+    @if (Model.Info.Friends?.Count > 0)
+    {
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 py-3">
+        <div class="col d-flex align-items-start">
+        <div>
+            <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends per city</h3>
+            @foreach (var f in Model.Info.Friends)
+            {
+                <p class="mb-0">@f.NrFriends in @f.City, @f.Country</p>
+            }
+        </div>
+        </div>
+        @if (Model.Info.Pets?.Count > 0)
+        {
+        <div class="col d-flex align-items-start">
+            <div>
+            <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Pets per city</h3>
+            @foreach (var p in Model.Info.Pets)
+            {
+                <p class="mb-0">@p.NrPets in @p.City, @p.Country</p>
+            }
+            </div>
+        </div>
+        }
+        @if (Model.Info.Quotes?.Count > 0)
+        {
+        <div class="col d-flex align-items-start">
+            <div>
+            <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Quotes per author</h3>
+            @foreach (var q in Model.Info.Quotes)
+            {
+                <p class="mb-0">@q.NrQuotes by @q.Author</p>
+            }
+            </div>
+        </div>
+        }
+    </div>
+    }
+</div>
+

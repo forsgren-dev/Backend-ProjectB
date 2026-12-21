@@ -1,24 +1,25 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using AppMvc.Models;
+using AppMvc.ViewModels;
+using Services.Interfaces;
 
 namespace AppMvc.Controllers;
 
-public class HomeController : Controller
+public class HomeController(IAdminService admin) : Controller
 {
     public IActionResult Index()
     {
         return View();
     }
 
-    public IActionResult Privacy()
+    public async Task<IActionResult> DataSourceInfo()
     {
-        return View();
+        return View(new DataSourceInfo { Info = (await admin.GuestInfoAsync()).Item });
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        return View(new Error { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 }

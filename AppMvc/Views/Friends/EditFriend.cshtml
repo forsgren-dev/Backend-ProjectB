@@ -1,0 +1,14 @@
+@model AppMvc.ViewModels.EditFriend
+@{ ViewData["Title"] = "Edit friend"; }
+<div class="container px-4 py-4">
+    <h1 class="pb-2 border-bottom">Edit friend</h1>
+    <form method="post" class="row g-3" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="col-md-6"><label asp-for="FriendInput.FirstName" class="form-label"></label><input asp-for="FriendInput.FirstName" class="form-control"/><span asp-validation-for="FriendInput.FirstName" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="FriendInput.LastName" class="form-label"></label><input asp-for="FriendInput.LastName" class="form-control"/><span asp-validation-for="FriendInput.LastName" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="FriendInput.Email" class="form-label"></label><input asp-for="FriendInput.Email" class="form-control" type="email"/><span asp-validation-for="FriendInput.Email" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="FriendInput.Birthday" class="form-label"></label><input asp-for="FriendInput.Birthday" class="form-control" type="date" min="1900-01-01" max="@DateTime.Today.ToString("yyyy-MM-dd")"/><span asp-validation-for="FriendInput.Birthday" class="text-danger"></span></div>
+        <div class="col-12"><button type="submit" class="btn btn-primary">Save</button> <a asp-controller="Friends" asp-action="ViewFriend" asp-route-id="@Model.FriendId" class="btn btn-outline-secondary">Cancel</a></div>
+    </form>
+</div>
+@section script { <partial name="_ValidationScriptsPartial" /> }
