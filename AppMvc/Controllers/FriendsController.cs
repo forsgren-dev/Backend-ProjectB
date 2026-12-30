@@ -8,7 +8,8 @@ namespace AppMvc.Controllers;
 public class FriendsController(
     IFriendsService friends,
     IAddressesService addresses,
-    IPetsService pets) : Controller
+    IPetsService pets,
+    IQuotesService quotes) : Controller
 {
     public async Task<IActionResult> Countries(int pagenr = 0)
     {
@@ -75,8 +76,39 @@ public class FriendsController(
 
     public async Task<IActionResult> ViewFriend(Guid id)
     {
-        try { return View(new ViewFriend { Friend = (await friends.ReadFriendAsync(id, false)).Item }); }
+        try
+        {
+            return View(new ViewFriend
+            {
+                Friend = (await friends.ReadFriendAsync(id, false)).Item,
+                AvailableQuotes = await quotes.ReadAvailableQuotesAsync(id)
+            });
+        }
         catch (ArgumentException) { return NotFound(); }
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> AddQuotes(Guid id, List<Guid> selectedQuoteIds)
+    {
+        try
+        {
+            var friend = (await friends.ReadFriendAsync(id, false)).Item;
+            if (!ModelState.IsValid || selectedQuoteIds == null || selectedQuoteIds.Count == 0)
+                throw new ArgumentException("Select at least one quote to add.");
+
+            var available = await quotes.ReadAvailableQuotesAsync(id);
+            var dto = new FriendCuDto(friend);
+            var currentIds = dto.QuotesId ?? [];
+            var allowedIds = available.Select(q => q.QuoteId).Concat(currentIds).ToHashSet();
+            if (selectedQuoteIds.Any(quoteId => !allowedIds.Contains(quoteId)))
+                throw new ArgumentException("A selected quote is no longer available. Please select again.");
+
+            dto.QuotesId = currentIds.Concat(selectedQuoteIds).Distinct().ToList();
+            await friends.UpdateFriendAsync(dto);
+            return RedirectToAction(nameof(ViewFriend), new { id });
+        }
+        catch (ArgumentException ex) { return await ShowFriendErrorAsync(id, ex.Message, selectedQuoteIds); }
     }
 
     [HttpPost]
@@ -196,12 +228,17 @@ public class FriendsController(
         }
     }
 
-    private async Task<IActionResult> ShowFriendErrorAsync(Guid id, string message)
+    private async Task<IActionResult> ShowFriendErrorAsync(Guid id, string message, List<Guid> selectedQuoteIds = null)
     {
         try
         {
             var friend = (await friends.ReadFriendAsync(id, false)).Item;
-            return View("ViewFriend", new ViewFriend { Friend = friend, Error = message });
+            return View("ViewFriend", new ViewFriend
+            {
+                Friend = friend, Error = message,
+                AvailableQuotes = await quotes.ReadAvailableQuotesAsync(id),
+                SelectedQuoteIds = selectedQuoteIds ?? []
+            });
         }
         catch (ArgumentException) { return NotFound(); }
     }

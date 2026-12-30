@@ -39,7 +39,34 @@
             </div></div></div>
         }
     </div> } else { <p>No pets.</p> }
-    <h2 class="h4 mt-4">Quotes</h2>
+    <div class="d-flex justify-content-between align-items-center gap-2 mt-4 mb-2 pe-3">
+        <h2 class="h4 mb-0">Quotes</h2>
+        <button class="btn btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAddQuotes" aria-expanded="@(Model.Error != null ? "true" : "false")" aria-controls="collapseAddQuotes">Add Quotes</button>
+    </div>
+    <div class="collapse @(Model.Error != null ? "show" : "") mb-3" id="collapseAddQuotes">
+        @if (Model.AvailableQuotes.Count > 0)
+        {
+            <form method="post" asp-controller="Friends" asp-action="AddQuotes" asp-route-id="@Model.Friend.FriendId">
+                <fieldset>
+                    <legend class="fs-6">Select quotes to add</legend>
+                    <div class="list-group mb-2">
+                        @foreach (var quote in Model.AvailableQuotes)
+                        {
+                            <label class="list-group-item d-flex gap-2 align-items-start" for="addQuote-@quote.QuoteId">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" id="addQuote-@quote.QuoteId" name="SelectedQuoteIds" value="@quote.QuoteId" checked="@(Model.SelectedQuoteIds?.Contains(quote.QuoteId) == true)">
+                                <span>“@quote.QuoteText” — @quote.Author</span>
+                            </label>
+                        }
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add</button>
+                </fieldset>
+            </form>
+        }
+        else
+        {
+            <p>No more quotes available to add.</p>
+        }
+    </div>
     @if (Model.Friend.Quotes?.Count > 0) { <div class="list-group">
         @foreach (var quote in Model.Friend.Quotes)
         {

@@ -20,6 +20,12 @@ public class QuotesDbRepos
         _dbContext = context;
     }
 
+    public async Task<List<IQuote>> ReadAvailableQuotesAsync(Guid friendId)
+        => await _dbContext.Quotes.AsNoTracking()
+            .Where(q => !q.FriendsDbM.Any(f => f.FriendId == friendId))
+            .OrderBy(q => q.Author).ThenBy(q => q.QuoteText)
+            .ToListAsync<IQuote>();
+
     public async Task<ResponseItemDto<IQuote>> ReadQuoteAsync(Guid id, bool flat)
     {
         IQuote item;

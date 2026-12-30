@@ -44,6 +44,7 @@ public interface IPetsService
 
 public interface IQuotesService
 {
+    public Task<List<IQuote>> ReadAvailableQuotesAsync(Guid friendId);
     public Task<ResponsePageDto<IQuote>> ReadQuotesAsync(bool seeded, bool flat, string filter, int pageNumber, int pageSize);
     public Task<ResponseItemDto<IQuote>> ReadQuoteAsync(Guid id, bool flat);
     public Task<ResponseItemDto<IQuote>> DeleteQuoteAsync(Guid id);

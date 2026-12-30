@@ -48,7 +48,7 @@
             <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends per city</h3>
             @foreach (var f in Model.Info.Friends)
             {
-                <p class="mb-0">@f.NrFriends in @(string.IsNullOrWhiteSpace(f.City) && string.IsNullOrWhiteSpace(f.Country) ? "Unknown Country" : $"{(string.IsNullOrWhiteSpace(f.City) ? "Unknown City" : f.City)}, {(string.IsNullOrWhiteSpace(f.Country) ? "Unknown Country" : f.Country)}")</p>
+                <p class="mb-0 @(f.City == null ? "fw-bold" : "")">@f.NrFriends @(f.Country == null && f.City == null ? "total across all countries (with address)" : f.City == null ? $"total in {f.Country}" : $"in {f.City}, {f.Country}")</p>
             }
         </div>
         </div>
@@ -59,7 +59,7 @@
             <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Pets per city</h3>
             @foreach (var p in Model.Info.Pets)
             {
-                <p class="mb-0">@p.NrPets in @(string.IsNullOrWhiteSpace(p.City) && string.IsNullOrWhiteSpace(p.Country) ? "Unknown Country" : $"{(string.IsNullOrWhiteSpace(p.City) ? "Unknown City" : p.City)}, {(string.IsNullOrWhiteSpace(p.Country) ? "Unknown Country" : p.Country)}")</p>
+                <p class="mb-0 @(p.City == null ? "fw-bold" : "")">@p.NrPets @(p.Country == null && p.City == null ? "total across all countries (with address)" : p.City == null ? $"total in {p.Country}" : $"in {p.City}, {p.Country}")</p>
             }
             </div>
         </div>
