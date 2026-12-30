@@ -31,8 +31,11 @@ public class FriendsController(
 
     public async Task<IActionResult> ListOfFriends(string country, string city, string search, int pagenr = 0)
     {
+        country = string.IsNullOrWhiteSpace(country) ? null : country;
+        city = string.IsNullOrWhiteSpace(city) ? null : city;
         if (city != null && country == null) return BadRequest();
         var vm = new ListOfFriends { Country = country, City = city, SearchFilter = search?.Trim(), ThisPageNr = pagenr };
+        await LoadCountryItemsAsync(vm);
         var requestedPage = Math.Max(0, pagenr);
         var result = await friends.ReadFriendsByLocationAsync(country, city, vm.SearchFilter, requestedPage, vm.PageSize);
         vm.UpdatePagination(result.DbItemsCount);
@@ -47,14 +50,27 @@ public class FriendsController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> SearchFriend(ListOfFriends vm)
     {
+        vm.Country = string.IsNullOrWhiteSpace(vm.Country) ? null : vm.Country;
+        vm.City = string.IsNullOrWhiteSpace(vm.City) ? null : vm.City;
         if (vm.City != null && vm.Country == null) return BadRequest();
         vm.SearchFilter = vm.SearchFilter?.Trim();
+        await LoadCountryItemsAsync(vm);
         vm.ThisPageNr = 0;
         var result = await friends.ReadFriendsByLocationAsync(vm.Country, vm.City, vm.SearchFilter, vm.ThisPageNr, vm.PageSize);
         vm.Items = result.PageItems;
         vm.Total = result.DbItemsCount;
         vm.UpdatePagination(result.DbItemsCount);
         return View("ListOfFriends", vm);
+    }
+
+    private async Task LoadCountryItemsAsync(ListOfFriends vm)
+    {
+        vm.CountryItems = (await friends.ReadCountriesAsync())
+            .Select(item => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
+            {
+                Value = item.Country,
+                Text = item.Country
+            }).ToList();
     }
 
     public async Task<IActionResult> ViewFriend(Guid id)

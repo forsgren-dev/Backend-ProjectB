@@ -2,6 +2,23 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "AppMVC",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/AppMvc/bin/Debug/net10.0/AppMvc.dll",
+            "cwd": "${workspaceFolder}/AppMvc",
+            "stopAtEntry": false,
+            "serverReadyAction": {
+                "action": "openExternally",
+                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+            },
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development",
+                "ASPNETCORE_URLS": "https://localhost:7106;http://localhost:5130"
+            }
+        },
+        {
             "name": "WebAPI",
             "type": "coreclr",
             "request": "launch",
@@ -20,7 +37,7 @@
             }
         },
         {
-            "name": "Frontend (AppRazor)",
+            "name": "AppRazor",
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
@@ -35,16 +52,6 @@
                 "ASPNETCORE_ENVIRONMENT": "Development",
                 "ASPNETCORE_URLS": "https://localhost:5001;http://localhost:5000"
             }
-        }
-    ],
-    "compounds": [
-        {
-            "name": "Frontend + Web API",
-            "configurations": [
-                "WebAPI",
-                "Frontend (AppRazor)"
-            ],
-            "stopAll": true
         }
     ]
 }

@@ -2,7 +2,6 @@
 @model CitiesModel
 @{ ViewData["Title"] = $"Cities in {Model.Country}"; }
 <div class="container px-4 py-4">
-    <a asp-page="/Countries">&larr; Countries</a>
     <h1 class="pb-2 border-bottom">Cities in @Model.Country</h1>
     @if (Model.Cities.Count == 0) { <p>No friends found in this country.</p> }
     <div class="table-responsive"><table class="table table-striped align-middle">
@@ -27,4 +26,5 @@
             <li class="page-item @(Model.ThisPageNr + 1 >= Model.NrOfPages ? "disabled" : "")"><a class="page-link" asp-page="/Cities" asp-route-country="@Model.Country" asp-route-pagenr="@Model.NextPageNr" aria-label="Next">&raquo;</a></li>
         </ul></nav>
     }
+    <a asp-page="/Countries">&larr; Countries</a>
 </div>

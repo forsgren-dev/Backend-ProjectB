@@ -3,10 +3,14 @@
 @{ ViewData["Title"] = "Friends"; }
 <div class="container px-4 py-4">
     <h1 class="pb-2 border-bottom">Friends @if (Model.City != null) { <text>in @Model.City, @Model.Country</text> } else if (Model.Country != null) { <text>in @Model.Country</text> }</h1>
-    <form method="get" asp-page="/Friends" class="row g-2 align-items-center mb-4" role="search">
-        @if (Model.Country != null) { <input type="hidden" name="country" value="@Model.Country" /> }
-        @if (Model.City != null) { <input type="hidden" name="city" value="@Model.City" /> }
-        <div class="col-12 col-md-6"><input type="search" name="search" value="@Model.SearchFilter" class="form-control" placeholder="Search friends by name" aria-label="Search friends by name" /></div>
+    <form method="get" asp-page="/Friends" class="row g-2 align-items-end mb-4" role="search">
+        <input type="hidden" id="cityFilter" name="city" value="@Model.City" />
+        <div class="col-12 col-md-5"><input type="search" name="search" value="@Model.SearchFilter" class="form-control" placeholder="Search friends by name" aria-label="Search friends by name" /></div>
+        <div class="col-12 col-md-4">
+            <select class="form-control" id="country" aria-label="Filter by country" asp-for="Country" asp-items="Model.CountryItems" onchange="document.getElementById('cityFilter').value=''">
+                <option value="">All countries</option>
+            </select>
+        </div>
         <div class="col-auto"><button type="submit" class="btn btn-outline-primary">Search</button></div>
         @if (!string.IsNullOrEmpty(Model.SearchFilter)) { <div class="col-auto"><a asp-page="/Friends" asp-route-country="@Model.Country" asp-route-city="@Model.City" class="btn btn-outline-secondary">Clear</a></div> }
     </form>

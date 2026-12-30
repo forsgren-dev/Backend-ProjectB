@@ -1,4 +1,5 @@
 using Models.Interfaces;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AppMvc.ViewModels;
 
@@ -8,6 +9,7 @@ public class ListOfFriends
     public string Country { get; set; }
     public string City { get; set; }
     public string SearchFilter { get; set; }
+    public List<SelectListItem> CountryItems { get; set; } = [];
     public int Total { get; set; }
     public int PageSize { get; } = 10;
     public int ThisPageNr { get; set; }
