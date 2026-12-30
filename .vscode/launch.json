@@ -19,7 +19,7 @@
             }
         },
         {
-            "name": "WebAPI",
+            "name": "AppWebApi",
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
