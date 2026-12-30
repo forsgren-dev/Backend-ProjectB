@@ -19,9 +19,19 @@
     <div class="list-group mb-4">
     @foreach (var friend in Model.Items)
     {
-        <a asp-page="/ViewFriend" asp-route-id="@friend.FriendId" class="list-group-item list-group-item-action d-flex justify-content-between">
-            <span class="text-primary">@friend.FirstName @friend.LastName</span><span class="text-body-secondary">@friend.Address?.City, @friend.Address?.Country</span>
-        </a>
+        <div class="list-group-item list-group-item-action position-relative d-flex justify-content-between gap-2">
+            <a asp-page="/ViewFriend" asp-route-id="@friend.FriendId" class="text-primary stretched-link">@friend.FirstName @friend.LastName</a>
+            <span class="text-body-secondary">
+                @if (!string.IsNullOrWhiteSpace(friend.Address?.City) && !string.IsNullOrWhiteSpace(friend.Address?.Country))
+                {
+                    <a asp-page="/Friends" asp-route-country="@friend.Address.Country" asp-route-city="@friend.Address.City" class="text-primary position-relative z-3">@friend.Address.City</a><text>, @friend.Address.Country</text>
+                }
+                else
+                {
+                    <text>@friend.Address?.City, @friend.Address?.Country</text>
+                }
+            </span>
+        </div>
     }
     </div>
     @if (Model.NrOfPages > 1)
