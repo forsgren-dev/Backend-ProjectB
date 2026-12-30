@@ -15,9 +15,8 @@ public class EditAddressModel(IFriendsService friends, IAddressesService address
         try
         {
             var friend = (await friends.ReadFriendAsync(id, false)).Item;
-            if (friend.Address == null) return NotFound();
             FriendId = id;
-            Input = new AddressForm { StreetAddress = friend.Address.StreetAddress, ZipCode = friend.Address.ZipCode, City = friend.Address.City, Country = friend.Address.Country };
+            Input = friend.Address == null ? new AddressForm() : new AddressForm { StreetAddress = friend.Address.StreetAddress, ZipCode = friend.Address.ZipCode, City = friend.Address.City, Country = friend.Address.Country };
             return Page();
         }
         catch (ArgumentException) { return NotFound(); }
@@ -30,7 +29,6 @@ public class EditAddressModel(IFriendsService friends, IAddressesService address
         try
         {
             var friend = (await friends.ReadFriendAsync(id, false)).Item;
-            if (friend.Address == null) return NotFound();
             var dto = new AddressCuDto
             {
                 StreetAddress = Input.StreetAddress.Trim(),
@@ -41,7 +39,7 @@ public class EditAddressModel(IFriendsService friends, IAddressesService address
             };
             dto.EnsureValidity();
 
-            if (friend.Address.StreetAddress == dto.StreetAddress && friend.Address.ZipCode == dto.ZipCode &&
+            if (friend.Address != null && friend.Address.StreetAddress == dto.StreetAddress && friend.Address.ZipCode == dto.ZipCode &&
                 friend.Address.City == dto.City && friend.Address.Country == dto.Country)
                 return RedirectToPage("/ViewFriend", new { id });
 

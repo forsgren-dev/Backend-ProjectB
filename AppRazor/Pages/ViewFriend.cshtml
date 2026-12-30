@@ -2,23 +2,29 @@
 @model ViewFriendModel
 @{ ViewData["Title"] = "Friend details"; }
 <div class="container px-4 py-4">
-    <a asp-page="/Friends">&larr; Friends</a>
     <h1 class="pb-2 border-bottom">@Model.Friend.FirstName @Model.Friend.LastName</h1>
     @if (Model.Error != null) { <div class="alert alert-danger">@Model.Error</div> }
     <div class="row g-4">
         <div class="col-md-6"><div class="card h-100"><div class="card-body">
-            <h2 class="h5">Friend</h2>
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                <h2 class="h5 mb-0">Friend</h2>
+                <a asp-page="/EditFriend" asp-route-id="@Model.Friend.FriendId" class="btn btn-outline-primary">Edit friend</a>
+            </div>
             <p><strong>Email:</strong> @Model.Friend.Email<br/><strong>Birthday:</strong> @Model.Friend.Birthday?.ToString("yyyy-MM-dd")</p>
-            <a asp-page="/EditFriend" asp-route-id="@Model.Friend.FriendId" class="btn btn-outline-primary">Edit friend</a>
         </div></div></div>
         <div class="col-md-6"><div class="card h-100"><div class="card-body">
-            <h2 class="h5">Address</h2>
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                <h2 class="h5 mb-0">Address</h2>
+                <a asp-page="/EditAddress" asp-route-id="@Model.Friend.FriendId" class="btn btn-outline-primary">@(Model.Friend.Address != null ? "Edit address" : "Add address")</a>
+            </div>
             @if (Model.Friend.Address != null)
             {
                 <p>@Model.Friend.Address.StreetAddress<br/>@Model.Friend.Address.ZipCode @Model.Friend.Address.City<br/>@Model.Friend.Address.Country</p>
-                <a asp-page="/EditAddress" asp-route-id="@Model.Friend.FriendId" class="btn btn-outline-primary">Edit address</a>
             }
-            else { <p>No address saved.</p> }
+            else
+            {
+                <p>No address saved.</p>
+            }
         </div></div></div>
     </div>
     <h2 class="h4 mt-4">Pets</h2>
@@ -47,4 +53,5 @@
             </div></div></div>
         }
     </div> } else { <p>No quotes.</p> }
+    <a asp-page="/Friends" class="d-inline-block mt-4">&larr; Friends</a>
 </div>

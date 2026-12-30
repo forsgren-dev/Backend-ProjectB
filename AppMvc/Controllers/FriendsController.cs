@@ -153,11 +153,10 @@ public class FriendsController(
         try
         {
             var friend = (await friends.ReadFriendAsync(id, false)).Item;
-            if (friend.Address == null) return NotFound();
             return View(new EditAddress
             {
                 FriendId = id,
-                AddressInput = new EditAddress.AddressIM { StreetAddress = friend.Address.StreetAddress,
+                AddressInput = friend.Address == null ? new EditAddress.AddressIM() : new EditAddress.AddressIM { StreetAddress = friend.Address.StreetAddress,
                     ZipCode = friend.Address.ZipCode, City = friend.Address.City, Country = friend.Address.Country }
             });
         }
@@ -173,14 +172,13 @@ public class FriendsController(
         try
         {
             var friend = (await friends.ReadFriendAsync(id, false)).Item;
-            if (friend.Address == null) return NotFound();
             var dto = new AddressCuDto
             {
                 StreetAddress = vm.AddressInput.StreetAddress.Trim(), ZipCode = vm.AddressInput.ZipCode,
                 City = vm.AddressInput.City.Trim(), Country = vm.AddressInput.Country.Trim(), FriendsId = [id]
             };
             dto.EnsureValidity();
-            if (friend.Address.StreetAddress == dto.StreetAddress && friend.Address.ZipCode == dto.ZipCode &&
+            if (friend.Address != null && friend.Address.StreetAddress == dto.StreetAddress && friend.Address.ZipCode == dto.ZipCode &&
                 friend.Address.City == dto.City && friend.Address.Country == dto.Country)
                 return RedirectToAction(nameof(ViewFriend), new { id });
 

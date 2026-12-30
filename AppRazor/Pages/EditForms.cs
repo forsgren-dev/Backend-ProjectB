@@ -22,12 +22,12 @@ public class FriendForm : IValidatableObject
 
 public class AddressForm
 {
-    [Required, StringLength(200), RegularExpression(@"^[a-zA-Z0-9\s]*$", ErrorMessage = "Use letters, numbers, and spaces.")]
+    [Required, StringLength(200), RegularExpression(@"^[a-zA-ZåäöÅÄÖ0-9\s]*$", ErrorMessage = "Use letters, numbers, and spaces.")]
     public string StreetAddress { get; set; }
     [Range(1, 999999999)]
     public int ZipCode { get; set; }
-    [Required, StringLength(100), RegularExpression(@"^[a-zA-Z0-9\s]*$", ErrorMessage = "Use letters, numbers, and spaces.")]
+    [Required, StringLength(100), RegularExpression(@"^[a-zA-ZåäöÅÄÖ0-9\s]*$", ErrorMessage = "Use letters, numbers, and spaces.")]
     public string City { get; set; }
-    [Required, StringLength(100), RegularExpression(@"^[a-zA-Z0-9\s]*$", ErrorMessage = "Use letters, numbers, and spaces.")]
+    [Required, StringLength(100), RegularExpression(@"^[a-zA-ZåäöÅÄÖ0-9\s]*$", ErrorMessage = "Use letters, numbers, and spaces.")]
     public string Country { get; set; }
 }

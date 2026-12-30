@@ -53,6 +53,7 @@ namespace AppWebApi.Controllers
                 int countArg = int.Parse(count);
 
                 _logger.LogInformation($"{nameof(Seed)}: {nameof(countArg)}: {countArg}");
+                await _service.RemoveSeedAsync(true);
                 var info = await _service.SeedAsync(countArg);
                 return Ok(info);
             }

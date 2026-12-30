@@ -93,18 +93,18 @@ public class AddressCuDto
 
     public void EnsureValidity()
     {
-        // RegEx check to ensure filter only contains a-z, 0-9, and spaces
-        if (!string.IsNullOrEmpty(StreetAddress) && !Regex.IsMatch(StreetAddress, @"^[a-zA-Z0-9\s]*$"))
+        // RegEx check to ensure filter only contains a-z, ÅÄÖ, åäö, 0-9, and spaces
+        if (!string.IsNullOrEmpty(StreetAddress) && !Regex.IsMatch(StreetAddress, @"^[a-zA-ZåäöÅÄÖ0-9\s]*$"))
         {
-            throw new ArgumentException("StreetAddress can only contain letters (a-z), numbers (0-9), and spaces.");
+            throw new ArgumentException("StreetAddress can only contain letters (a-z, ÅÄÖ, åäö), numbers (0-9), and spaces.");
         }
-        if (!string.IsNullOrEmpty(City) && !Regex.IsMatch(City, @"^[a-zA-Z0-9\s]*$"))
+        if (!string.IsNullOrEmpty(City) && !Regex.IsMatch(City, @"^[a-zA-ZåäöÅÄÖ0-9\s]*$"))
         {
-            throw new ArgumentException("City can only contain letters (a-z), numbers (0-9), and spaces.");
+            throw new ArgumentException("City can only contain letters (a-z, ÅÄÖ, åäö), numbers (0-9), and spaces.");
         }
-        if (!string.IsNullOrEmpty(Country) && !Regex.IsMatch(Country, @"^[a-zA-Z0-9\s]*$"))
+        if (!string.IsNullOrEmpty(Country) && !Regex.IsMatch(Country, @"^[a-zA-ZåäöÅÄÖ0-9\s]*$"))
         {
-            throw new ArgumentException("Country can only contain letters (a-z), numbers (0-9), and spaces.");
+            throw new ArgumentException("Country can only contain letters (a-z, ÅÄÖ, åäö), numbers (0-9), and spaces.");
         }
         if (ZipCode <= 0) throw new ArgumentException("ZipCode has to be larger than zero");
     }
